@@ -1,0 +1,11 @@
+{
+  "name": "Template Agent",
+  "version": "1.0.0",
+  "description": "Base template for OpenClaw agents",
+  "main": "agent.js",
+  "scripts": {
+    "start": "openclaw run agent.js"
+  },
+  "author": "Your Name",
+  "license": "MIT"
+}

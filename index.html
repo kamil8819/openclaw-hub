@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenClaw Hub — Платформа AI-агентов</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --dark: #0f172a;
+      --light: #f1f5f9;
+      --accent: #10b981;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      margin: 0;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    header {
+      background: var(--dark);
+      color: white;
+      padding: 2rem 0;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+    header p {
+      opacity: 0.8;
+      margin-top: 0.5rem;
+    }
+    nav {
+      background: white;
+      padding: 1rem 0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 0;
+      padding: 0;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+    }
+    nav a:hover {
+      background: var(--primary);
+      color: white;
+    }
+    .section {
+      margin: 3rem 0;
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .section h2 {
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 0.5rem;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+    .card h3 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+    code {
+      background: #f1f5f9;
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+    pre {
+      background: var(--dark);
+      color: #f8fafc;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      text-decoration: none;
+      margin: 0.5rem 0.5rem 0.5rem 0;
+      font-weight: 600;
+    }
+    .btn:hover {
+      background: #1d4ed8;
+    }
+    .btn-accent {
+      background: var(--accent);
+    }
+    .btn-accent:hover {
+      background: #059669;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: var(--dark);
+      color: white;
+      margin-top: 3rem;
+    }
+    .highlight {
+      background: linear-gradient(120deg, #a78bfa 0%, #60a5fa 100%);
+      color: white;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🦀 OpenClaw Hub</h1>
+      <p>Платформа для создания и управления автономными AI-агентами</p>
+    </div>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#about">Что это</a></li>
+      <li><a href="#quickstart">Быстрый старт</a></li>
+      <li><a href="#agents">Готовые агенты</a></li>
+      <li><a href="#examples">Примеры</a></li>
+      <li><a href="#docs">Документация</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <section id="about" class="section">
+      <h2>Что такое OpenClaw?</h2>
+      <p>
+        <strong>OpenClaw</strong> — это фреймворк для сборки автономных AI-операторов.
+        Вы можете создавать агентов, которые:
+      </p>
+      <ul>
+        <li>Управляют другими ботами и процессами</li>
+        <li>Контролируют состояние системы (heartbeat)</li>
+        <li>Автоматизируют рутинные задачи (парсинг, отправка, мониторинг)</li>
+        <li>Интегрируются с любыми сервисами через MCP (Model Context Protocol)</li>
+        <li>Работают 24/7 без участия человека</li>
+      </ul>
+      <p>
+        Агенты пишутся на JavaScript/TypeScript, запускаются локально или на сервере.
+        Управление через CLI или REST API.
+      </p>
+    </section>
+
+    <section id="quickstart" class="section">
+      <h2>Быстрый старт</h2>
+      <p>Установите OpenClaw и создайте первого агента за 5 минут:</p>
+
+      <h3>1. Установка</h3>
+      <pre>npm install -g openclaw</pre>
+
+      <h3>2. Инициализация проекта</h3>
+      <pre>openclaw init my-first-agent
+cd my-first-agent</pre>
+
+      <h3>3. Напишите агента (agent.js)</h3>
+      <pre>module.exports = {
+  name: 'HelloAgent',
+  run: async (ctx) => {
+    console.log('Привет от OpenClaw!');
+    await ctx.telegram.sendMessage('+79991234567', 'Работаю!');
+    return { status: 'ok' };
+  }
+};</pre>
+
+      <h3>4. Запуск</h3>
+      <pre>openclaw run agent.js</pre>
+
+      <p>
+        <a href="#docs" class="btn">Подробная документация</a>
+        <a href="#examples" class="btn btn-accent">Готовые примеры</a>
+      </p>
+    </section>
+
+    <section id="agents" class="section">
+      <h2>Готовые агенты</h2>
+      <p>Скачайте и запустите готовые решения:</p>
+      <div class="card-grid">
+        <div class="card">
+          <h3>🔍 Ozon Scout</h3>
+          <p>Поиск аномальных цен на Ozon (баги, ошибки). Автоматически присылает алерты в Telegram.</p>
+          <a href="examples/ozon-scout/" class="btn">Смотреть →</a>
+        </div>
+        <div class="card">
+          <h3>🤖 Telegram Filter</h3>
+          <p>Бот, который фильтрует сообщения из каналов и пересылает только интересное (по ключевым словам).</p>
+          <a href="examples/tg-filter/" class="btn">Смотреть →</a>
+        </div>
+        <div class="card">
+          <h3>📊 Heartbeat Monitor</h3>
+          <p>Авто-проверка здоровья системы: активные сессии, логи, дисковое пространство.</p>
+          <a href="examples/heartbeat/" class="btn">Смотреть →</a>
+        </div>
+        <div class="card">
+          <h3>⚙️ Agent Template</h3>
+          <p>Базовый шаблон для создания собственных агентов с примерами.</p>
+          <a href="examples/template/" class="btn">Смотреть →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="examples" class="section">
+      <h2>Примеры кода</h2>
+
+      <h3>Heartbeat-агент (проверка каждые 30 мин)</h3>
+      <pre>module.exports = {
+  name: 'SystemWatch',
+  schedule: '*/30 * * * *',
+  run: async (ctx) => {
+    const stats = await ctx.system.getStats();
+    if (stats.disk > 90) {
+      await ctx.telegram.sendMessage(adminId, `⚠️ Диск заполнен: ${stats.disk}%`);
+    }
+    return stats;
+  }
+};</pre>
+
+      <h3>Интеграция с MCP-сервером</h3>
+      <pre>const mcp = require('@modelcontextprotocol/client');
+
+module.exports = {
+  run: async () => {
+    const client = new mcp.Client({
+      serverUrl: 'http://localhost:3000'
+    });
+    // Поиск в интернете через Brave MCP
+    const results = await client.call('search', { query: 'Ozon скидки сегодня' });
+    console.log(results);
+  }
+};</pre>
+
+      <p>
+        <a href="/examples" class="btn btn-accent">Все примеры на GitHub</a>
+      </p>
+    </section>
+
+    <section id="docs" class="section">
+      <h2>Документация</h2>
+      <ul>
+        <li><a href="#"><strong>Установка и настройка</strong> — как поставить OpenClaw, конфигурация</a></li>
+        <li><a href="#"><strong>Создание агентов</strong> — структура проекта, API, lifecycle</a></li>
+        <li><a href="#"><strong>Интеграции</strong> — Telegram, MCP, HTTP, WebSockets</a></li>
+        <li><a href="#"><strong>Deploy</strong> — запуск на VPS, Docker, systemd</a></li>
+        <li><a href="#"><strong>Безопасность</strong> — управление секретами, изоляция агентов</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>OpenClaw Hub © 2026 | <a href="https://github.com/openclaw" style="color:#60a5fa">GitHub</a></p>
+    <p style="opacity:0.7; font-size:0.9em">Сделано с 💙 для автоматизации</p>
+  </footer>
+</body>
+</html>
